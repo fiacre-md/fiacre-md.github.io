@@ -22,7 +22,6 @@
 
         <nav>
             <a href="../index.html">Home</a>
-
             <a href="../about.html">About</a>
 
             <a href="week01-git.html" aria-current="page">
@@ -30,12 +29,8 @@
             </a>
 
             <a href="week01-editor.html">Code Editor</a>
-
             <a href="week02-website.html">Website</a>
-
-            <a href="../public-speaking.html">
-                Public Speaking
-            </a>
+            <a href="../public-speaking.html">Public Speaking</a>
         </nav>
 
     </header>
@@ -124,31 +119,66 @@ git config --global user.email "YOUR_EMAIL"</code></pre>
             <h2>03. SSH authentication</h2>
 
             <p>
-                SSH is a secure authentication method
-                that allows a computer to communicate
-                with GitHub using cryptographic keys.
+                I configured SSH authentication to establish
+                a secure connection between my computer
+                and GitHub.
+            </p>
+
+            <h3>Generating my SSH key</h3>
+
+            <pre><code>ssh-keygen -t ed25519 -f "$HOME\.ssh\id_ed25519"</code></pre>
+
+            <p>
+                I generated an ED25519 key pair and added
+                the public key to my GitHub account.
+                My private key remains secure on my computer.
+            </p>
+
+            <h3>Copying the public key</h3>
+
+            <pre><code>Get-Content "$HOME\.ssh\id_ed25519.pub"</code></pre>
+
+            <p>
+                I opened my GitHub account settings,
+                selected SSH and GPG keys, and registered
+                my public key as an authentication key.
+            </p>
+
+            <h3>Testing the connection</h3>
+
+            <pre><code>ssh -T git@github.com</code></pre>
+
+            <h3>Switching from HTTPS to SSH</h3>
+
+            <pre><code>git remote set-url origin git@github.com:fiacre-md/fiacre-md.github.io.git
+
+git remote -v
+
+git push origin main</code></pre>
+
+            <h3>Challenges and solutions</h3>
+
+            <p>
+                Initially, GitHub rejected authentication
+                because I had not registered an SSH key.
+                I also encountered passphrase confirmation
+                errors while generating the key.
             </p>
 
             <p>
-                The assignment requires configuring SSH.
-                The following commands describe the
-                SSH setup process:
+                I resolved these problems by specifying
+                the key file location, generating the key
+                pair and registering the public key on GitHub.
             </p>
 
-            <pre><code>ssh-keygen -t ed25519 -C "YOUR_EMAIL"
+            <h3>Final result</h3>
 
-ssh -T git@github.com</code></pre>
-
-            <p>
-                Only the public SSH key should be added
-                to GitHub. The private key must remain
-                secure on the local computer.
-            </p>
+            <pre><code>Everything up-to-date</code></pre>
 
             <p>
-                My portfolio currently uses an HTTPS
-                remote connection. SSH authentication
-                still needs to be verified.
+                The successful push confirmed that my
+                repository could communicate with GitHub
+                using SSH authentication.
             </p>
 
         </section>
@@ -180,8 +210,10 @@ git branch -M main
 git remote add origin https://github.com/fiacre-md/fiacre-md.github.io.git</code></pre>
 
             <p>
-                The remote repository connects my local
-                project to GitHub.
+                I initially connected my local project
+                to GitHub using HTTPS. I later switched
+                the remote connection to SSH, as documented
+                in Section 03.
             </p>
 
             <a href="https://github.com/fiacre-md/fiacre-md.github.io" target="_blank" rel="noopener noreferrer">
@@ -247,6 +279,25 @@ git push -u origin main</code></pre>
 
             </ul>
 
+            <h3>Committing through Visual Studio Code</h3>
+
+            <p>
+                I also used the Source Control interface
+                in Visual Studio Code to stage and commit
+                my updated portfolio pages.
+            </p>
+
+            <p>My commit message was:</p>
+
+            <pre><code>Complete portfolio pages and documentation</code></pre>
+
+            <p>
+                After committing the changes, I selected
+                Sync Changes to publish the updates.
+                I then verified that all six portfolio
+                pages were accessible online.
+            </p>
+
         </section>
 
         <!-- SECTION 06 -->
@@ -304,6 +355,7 @@ git push origin main</code></pre>
             </p>
 
             <ol>
+
                 <li>Opening my GitHub repository.</li>
 
                 <li>Opening the repository settings.</li>
@@ -315,6 +367,7 @@ git push origin main</code></pre>
                 <li>Selecting the root folder.</li>
 
                 <li>Saving the publishing configuration.</li>
+
             </ol>
 
             <p>
@@ -344,7 +397,8 @@ git push origin main</code></pre>
 
             <p>
                 I learned how to track changes, solve
-                technical problems and publish my work
+                technical problems, configure secure
+                authentication and publish my work
                 on the internet.
             </p>
 
@@ -372,19 +426,34 @@ git push origin main</code></pre>
 
                 <li>
                     <a href="https://git-scm.com/doc" target="_blank" rel="noopener noreferrer">
+
                         Official Git documentation
+
                     </a>
                 </li>
 
                 <li>
                     <a href="https://docs.github.com/" target="_blank" rel="noopener noreferrer">
+
                         Official GitHub documentation
+
+                    </a>
+                </li>
+
+                <li>
+                    <a href="https://docs.github.com/en/authentication/connecting-to-github-with-ssh" target="_blank"
+                        rel="noopener noreferrer">
+
+                        GitHub SSH authentication documentation
+
                     </a>
                 </li>
 
                 <li>
                     <a href="https://docs.github.com/en/pages" target="_blank" rel="noopener noreferrer">
+
                         GitHub Pages documentation
+
                     </a>
                 </li>
 
