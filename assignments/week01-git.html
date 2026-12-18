@@ -1,8 +1,419 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Git & GitHub | Fiacre</title><link rel="stylesheet" href="../style.css"></head><body><header><a class="brand" href="../index.html"><b>F</b> Fiacre</a><nav><a href="../index.html">Home</a><a href="../about.html">About</a><a href="../assignments/week01-git.html" aria-current="page">Git & GitHub</a><a href="../assignments/week01-editor.html">Code Editor</a><a href="../assignments/week02-website.html">Website</a><a href="../public-speaking.html">Public Speaking</a></nav></header><main><p class="eyebrow">TASK 01</p><h1>Git &amp; GitHub</h1><p class="lead">Version control and managing a project online.</p><section class="panel"><h2>The assignment</h2><p>Configure Git, connect to GitHub using SSH, and publish changes to a public repository.</p></section><section class="panel"><h2>What I did — workflow to complete</h2><ol><li>Install Git and create a GitHub account.<pre>git --version
-git config --global user.name "YOUR_NAME"
-git config --global user.email "YOUR_EMAIL"</pre></li><li>Create an SSH key. Add only the public key to GitHub under SSH and GPG keys.<pre>ssh-keygen -t ed25519 -C "YOUR_EMAIL"
-ssh -T git@github.com</pre></li><li>Create a public repository named USERNAME.github.io and clone it.<pre>git clone git@github.com:USERNAME/USERNAME.github.io.git
-cd USERNAME.github.io</pre></li><li>Add the website files and save changes.<pre>git add .
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Git &amp; GitHub | Fiacre</title>
+
+    <link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <header>
+
+        <a class="brand" href="../index.html">
+            <b>F</b> Fiacre
+        </a>
+
+        <nav>
+            <a href="../index.html">Home</a>
+
+            <a href="../about.html">About</a>
+
+            <a href="week01-git.html" aria-current="page">
+                Git &amp; GitHub
+            </a>
+
+            <a href="week01-editor.html">Code Editor</a>
+
+            <a href="week02-website.html">Website</a>
+
+            <a href="../public-speaking.html">
+                Public Speaking
+            </a>
+        </nav>
+
+    </header>
+
+    <main>
+
+        <!-- INTRODUCTION -->
+
+        <p class="eyebrow">
+            WEEK 01 / TASK 01
+        </p>
+
+        <h1>Git &amp; <em>GitHub.</em></h1>
+
+        <p class="lead">
+            Exploring version control, project management
+            and publishing my creative work online.
+        </p>
+
+        <p class="handwritten">
+            Every great project begins with a first commit.
+        </p>
+
+        <!-- SECTION 01 -->
+
+        <section class="panel">
+
+            <h2>01. Understanding Git and GitHub</h2>
+
+            <p>
+                Git is a version control system that allows
+                developers to track changes, manage files
+                and maintain the history of a project.
+            </p>
+
+            <p>
+                GitHub is an online platform that hosts Git
+                repositories and allows developers to share
+                projects and collaborate with others.
+            </p>
+
+            <p>
+                The objective of this assignment was to
+                understand version control and publish
+                my personal learning portfolio online.
+            </p>
+
+        </section>
+
+        <!-- SECTION 02 -->
+
+        <section class="panel">
+
+            <h2>02. Installation and configuration</h2>
+
+            <p>
+                I installed Git on my Windows computer
+                and used the terminal in Visual Studio Code
+                to manage my project.
+            </p>
+
+            <p>
+                I checked the installation using:
+            </p>
+
+            <pre><code>git --version</code></pre>
+
+            <p>
+                Git configuration commands:
+            </p>
+
+            <pre><code>git config --global user.name "YOUR_NAME"
+git config --global user.email "YOUR_EMAIL"</code></pre>
+
+            <p>
+                These settings identify the author
+                of each commit.
+            </p>
+
+        </section>
+
+        <!-- SECTION 03 -->
+
+        <section class="panel">
+
+            <h2>03. SSH authentication</h2>
+
+            <p>
+                SSH is a secure authentication method
+                that allows a computer to communicate
+                with GitHub using cryptographic keys.
+            </p>
+
+            <p>
+                The assignment requires configuring SSH.
+                The following commands describe the
+                SSH setup process:
+            </p>
+
+            <pre><code>ssh-keygen -t ed25519 -C "YOUR_EMAIL"
+
+ssh -T git@github.com</code></pre>
+
+            <p>
+                Only the public SSH key should be added
+                to GitHub. The private key must remain
+                secure on the local computer.
+            </p>
+
+            <p>
+                My portfolio currently uses an HTTPS
+                remote connection. SSH authentication
+                still needs to be verified.
+            </p>
+
+        </section>
+
+        <!-- SECTION 04 -->
+
+        <section class="panel">
+
+            <h2>04. Creating my repository</h2>
+
+            <p>
+                I created a public GitHub repository
+                to store and publish my portfolio files.
+            </p>
+
+            <p>
+                <strong>Repository name:</strong>
+                fiacre-md.github.io
+            </p>
+
+            <p>
+                <strong>Main branch:</strong> main
+            </p>
+
+            <pre><code>git init
+
+git branch -M main
+
+git remote add origin https://github.com/fiacre-md/fiacre-md.github.io.git</code></pre>
+
+            <p>
+                The remote repository connects my local
+                project to GitHub.
+            </p>
+
+            <a href="https://github.com/fiacre-md/fiacre-md.github.io" target="_blank" rel="noopener noreferrer">
+
+                View my GitHub repository
+
+            </a>
+
+        </section>
+
+        <!-- SECTION 05 -->
+
+        <section class="panel">
+
+            <h2>05. Managing project changes</h2>
+
+            <p>
+                I used Git commands to save and upload
+                changes made to my portfolio.
+            </p>
+
+            <pre><code>git add .
+
 git commit -m "Build learning portfolio"
-git push -u origin main
-git log --oneline</pre></li></ol></section><section class="panel"><h2>Problems and how I solved them</h2><p>Record an actual Git error and the fix here after testing.</p></section><section class="panel"><h2>What I learned</h2><p>Git tracks changes locally; GitHub hosts repositories and supports collaboration.</p></section><section class="panel"><h2>Files and references</h2><p><a href="https://docs.github.com/">GitHub documentation</a> · <a href="https://git-scm.com/doc">Git documentation</a></p></section></main><footer>Fiacre · Learning portfolio · Assignment 01</footer></body></html>
+
+git push -u origin main</code></pre>
+
+            <p>
+                The main Git commands I learned include:
+            </p>
+
+            <ul>
+
+                <li>
+                    <strong>git status:</strong>
+                    Checks the current project status.
+                </li>
+
+                <li>
+                    <strong>git add:</strong>
+                    Stages files for a commit.
+                </li>
+
+                <li>
+                    <strong>git commit:</strong>
+                    Records changes in the project history.
+                </li>
+
+                <li>
+                    <strong>git push:</strong>
+                    Uploads local commits to GitHub.
+                </li>
+
+                <li>
+                    <strong>git pull:</strong>
+                    Retrieves changes from GitHub.
+                </li>
+
+                <li>
+                    <strong>git log:</strong>
+                    Displays the commit history.
+                </li>
+
+            </ul>
+
+        </section>
+
+        <!-- SECTION 06 -->
+
+        <section class="panel">
+
+            <h2>06. Challenges and solutions</h2>
+
+            <p>
+                During the development of my portfolio,
+                I encountered a Git push error because
+                the remote repository contained changes
+                that were not available in my local project.
+            </p>
+
+            <pre><code>! [rejected] main -&gt; main
+error: failed to push some refs</code></pre>
+
+            <p>
+                I solved the problem by retrieving
+                the remote changes using rebase.
+            </p>
+
+            <pre><code>git pull --rebase origin main
+
+git push origin main</code></pre>
+
+            <p>
+                After running these commands,
+                I successfully uploaded my changes
+                to GitHub.
+            </p>
+
+            <p>
+                This experience helped me understand
+                the importance of synchronizing local
+                and remote repositories.
+            </p>
+
+        </section>
+
+        <!-- SECTION 07 -->
+
+        <section class="panel">
+
+            <h2>07. Publishing with GitHub Pages</h2>
+
+            <p>
+                I used GitHub Pages to publish
+                my personal portfolio as a live website.
+            </p>
+
+            <p>
+                The publishing process involved:
+            </p>
+
+            <ol>
+                <li>Opening my GitHub repository.</li>
+
+                <li>Opening the repository settings.</li>
+
+                <li>Selecting the Pages section.</li>
+
+                <li>Selecting the main branch.</li>
+
+                <li>Selecting the root folder.</li>
+
+                <li>Saving the publishing configuration.</li>
+            </ol>
+
+            <p>
+                My portfolio is now accessible online
+                through the following address:
+            </p>
+
+            <a href="https://fiacre-md.github.io/" target="_blank" rel="noopener noreferrer">
+
+                https://fiacre-md.github.io/
+
+            </a>
+
+        </section>
+
+        <!-- SECTION 08 -->
+
+        <section class="panel">
+
+            <h2>08. Personal reflection</h2>
+
+            <p>
+                As a visual artist, learning Git and GitHub
+                introduced me to a new way of organizing
+                and managing creative projects.
+            </p>
+
+            <p>
+                I learned how to track changes, solve
+                technical problems and publish my work
+                on the internet.
+            </p>
+
+            <p>
+                These skills will help me manage future
+                digital art projects, websites and
+                collaborative creative work.
+            </p>
+
+            <p>
+                I also discovered that technology can
+                support artistic expression and make
+                creative work accessible to a wider audience.
+            </p>
+
+        </section>
+
+        <!-- SECTION 09 -->
+
+        <section class="panel">
+
+            <h2>09. Resources and references</h2>
+
+            <ul>
+
+                <li>
+                    <a href="https://git-scm.com/doc" target="_blank" rel="noopener noreferrer">
+                        Official Git documentation
+                    </a>
+                </li>
+
+                <li>
+                    <a href="https://docs.github.com/" target="_blank" rel="noopener noreferrer">
+                        Official GitHub documentation
+                    </a>
+                </li>
+
+                <li>
+                    <a href="https://docs.github.com/en/pages" target="_blank" rel="noopener noreferrer">
+                        GitHub Pages documentation
+                    </a>
+                </li>
+
+            </ul>
+
+        </section>
+
+        <!-- NEXT ASSIGNMENT -->
+
+        <section style="text-align: center; margin-top: 65px;">
+
+            <p class="handwritten">
+                Learning one commit at a time.
+            </p>
+
+            <h2>Continue my learning journey.</h2>
+
+            <a class="button" href="week01-editor.html">
+                Next: Code Editor
+            </a>
+
+        </section>
+
+    </main>
+
+    <footer>
+        Fiacre · Learning portfolio · Assignment 01
+    </footer>
+
+</body>
+
+</html>

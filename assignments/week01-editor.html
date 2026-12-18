@@ -1,1 +1,548 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Code Editor | Fiacre</title><link rel="stylesheet" href="../style.css"></head><body><header><a class="brand" href="../index.html"><b>F</b> Fiacre</a><nav><a href="../index.html">Home</a><a href="../about.html">About</a><a href="../assignments/week01-git.html">Git & GitHub</a><a href="../assignments/week01-editor.html" aria-current="page">Code Editor</a><a href="../assignments/week02-website.html">Website</a><a href="../public-speaking.html">Public Speaking</a></nav></header><main><p class="eyebrow">TASK 02</p><h1>Visual Studio Code</h1><p class="lead">Writing, previewing and managing website files.</p><section class="panel"><h2>The assignment</h2><p>Set up a code editor, use its terminal, install a live preview extension and commit through Source Control.</p></section><section class="panel"><h2>What I did — workflow to complete</h2><ol><li>Install VS Code and open the repository using File → Open Folder.</li><li>Install Live Server by Ritwick Dey in Extensions.</li><li>Open index.html and select Open with Live Server.</li><li>Open Terminal → New Terminal and check the repository.<pre>git status</pre></li><li>In Source Control, stage a changed file, enter a commit message, commit and sync or push.</li></ol></section><section class="panel"><h2>Problems and how I solved them</h2><p>Record any actual preview or editor problem and its solution.</p></section><section class="panel"><h2>What I learned</h2><p>A live preview helps test changes quickly. Source Control provides a visual way to manage Git changes.</p></section><section class="panel"><h2>Files and references</h2><p><a href="https://code.visualstudio.com/docs">VS Code documentation</a></p></section></main><footer>Fiacre · Learning portfolio · Assignment 01</footer></body></html>
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Code Editor | Fiacre</title>
+
+    <link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <header>
+
+        <a class="brand" href="../index.html">
+            <b>F</b> Fiacre
+        </a>
+
+        <nav>
+
+            <a href="../index.html">Home</a>
+
+            <a href="../about.html">About</a>
+
+            <a href="week01-git.html">Git &amp; GitHub</a>
+
+            <a href="week01-editor.html" aria-current="page">
+                Code Editor
+            </a>
+
+            <a href="week02-website.html">Website</a>
+
+            <a href="../public-speaking.html">
+                Public Speaking
+            </a>
+
+        </nav>
+
+    </header>
+
+    <main>
+
+        <!-- INTRODUCTION -->
+
+        <p class="eyebrow">
+            WEEK 01 / TASK 02
+        </p>
+
+        <h1>Visual Studio <em>Code.</em></h1>
+
+        <p class="lead">
+            Exploring the tools that transform creative
+            ideas into functional digital experiences.
+        </p>
+
+        <p class="handwritten">
+            From imagination to lines of code.
+        </p>
+
+        <!-- SECTION 01 -->
+
+        <section class="panel">
+
+            <h2>01. Introduction to Visual Studio Code</h2>
+
+            <p>
+                Visual Studio Code is a source code editor
+                developed by Microsoft. It supports multiple
+                programming languages and provides tools
+                for writing, editing and managing code.
+            </p>
+
+            <p>
+                I used Visual Studio Code to develop
+                my personal learning portfolio using
+                HTML and CSS.
+            </p>
+
+            <p>
+                The objective of this assignment was to
+                understand how a code editor supports
+                website development and project management.
+            </p>
+
+        </section>
+
+        <!-- SECTION 02 -->
+
+        <section class="panel">
+
+            <h2>02. Setting up my workspace</h2>
+
+            <p>
+                I used Visual Studio Code on my Windows
+                computer and opened my portfolio project
+                using the Open Folder option.
+            </p>
+
+            <p>
+                The main areas of Visual Studio Code
+                that I explored include:
+            </p>
+
+            <ul>
+
+                <li>
+                    <strong>Explorer:</strong>
+                    Organizing and accessing project files.
+                </li>
+
+                <li>
+                    <strong>Editor:</strong>
+                    Writing and modifying source code.
+                </li>
+
+                <li>
+                    <strong>Terminal:</strong>
+                    Running Git commands.
+                </li>
+
+                <li>
+                    <strong>Extensions:</strong>
+                    Adding new development features.
+                </li>
+
+                <li>
+                    <strong>Source Control:</strong>
+                    Managing changes using Git.
+                </li>
+
+            </ul>
+
+        </section>
+
+        <!-- SECTION 03 -->
+
+        <section class="panel">
+
+            <h2>03. Organizing my project files</h2>
+
+            <p>
+                I organized my portfolio into separate
+                HTML pages, a shared CSS stylesheet
+                and folders for assignments and images.
+            </p>
+
+            <pre><code>fiacre-portfolio/
+|
+|-- index.html
+|-- about.html
+|-- style.css
+|-- public-speaking.html
+|
+|-- images/
+|   |-- profile.jpeg
+|
+|-- assignments/
+    |-- week01-git.html
+    |-- week01-editor.html
+    |-- week02-website.html</code></pre>
+
+            <p>
+                This structure makes the project easier
+                to navigate, maintain and update.
+            </p>
+
+            <p>
+                Using a shared stylesheet also allows
+                all pages to maintain a consistent
+                visual identity.
+            </p>
+
+        </section>
+
+        <!-- SECTION 04 -->
+
+        <section class="panel">
+
+            <h2>04. Using Live Server</h2>
+
+            <p>
+                Live Server is a Visual Studio Code
+                extension developed by Ritwick Dey.
+                It allows developers to preview websites
+                locally in a web browser.
+            </p>
+
+            <p>
+                I used Live Server to test the appearance
+                and functionality of my portfolio before
+                publishing changes online.
+            </p>
+
+            <p>
+                The setup process includes:
+            </p>
+
+            <ol>
+
+                <li>Opening the Extensions section.</li>
+
+                <li>Searching for Live Server.</li>
+
+                <li>Installing the extension.</li>
+
+                <li>Opening index.html.</li>
+
+                <li>Selecting Open with Live Server.</li>
+
+                <li>Saving changes to refresh the preview.</li>
+
+            </ol>
+
+            <p>
+                This helped me experiment with colors,
+                typography, layouts and animations
+                without repeatedly uploading my website.
+            </p>
+
+        </section>
+
+        <!-- SECTION 05 -->
+
+        <section class="panel">
+
+            <h2>05. Writing HTML and CSS</h2>
+
+            <p>
+                I used HTML to create the structure
+                and content of my website.
+            </p>
+
+            <pre><code>&lt;section class="panel"&gt;
+
+    &lt;h2&gt;My creative journey&lt;/h2&gt;
+
+    &lt;p&gt;Exploring art and technology.&lt;/p&gt;
+
+&lt;/section&gt;</code></pre>
+
+            <p>
+                I used CSS to control the visual appearance
+                of the website, including colors,
+                typography, spacing and animations.
+            </p>
+
+            <pre><code>.panel {
+    background: #60425D;
+    color: #FFF5ED;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 7px 0 #382236;
+}</code></pre>
+
+            <p>
+                As a visual artist, I enjoyed applying
+                my understanding of composition and
+                color harmony to website development.
+            </p>
+
+        </section>
+
+        <!-- SECTION 06 -->
+
+        <section class="panel">
+
+            <h2>06. Using the integrated terminal</h2>
+
+            <p>
+                Visual Studio Code includes an integrated
+                terminal that allows developers to run
+                commands without leaving the editor.
+            </p>
+
+            <p>
+                I used the terminal to check my Git
+                repository, save changes and publish
+                updates to GitHub.
+            </p>
+
+            <pre><code>git status
+
+git add .
+
+git commit -m "Update portfolio design"
+
+git push origin main</code></pre>
+
+            <p>
+                This made it possible to manage both
+                website development and version control
+                within the same application.
+            </p>
+
+        </section>
+
+        <!-- SECTION 07 -->
+
+        <section class="panel">
+
+            <h2>07. Source Control integration</h2>
+
+            <p>
+                Visual Studio Code provides a graphical
+                Source Control interface for managing
+                Git repositories.
+            </p>
+
+            <p>
+                The workflow for committing changes
+                through Source Control is:
+            </p>
+
+            <ol>
+
+                <li>Open the Source Control section.</li>
+
+                <li>Review the modified files.</li>
+
+                <li>Stage the required changes.</li>
+
+                <li>Write a descriptive commit message.</li>
+
+                <li>Click Commit.</li>
+
+                <li>Sync or push changes to GitHub.</li>
+
+            </ol>
+
+            <p>
+                I have used the integrated terminal
+                to commit and push my changes.
+                Completing a commit directly through
+                the Source Control interface remains
+                a practical step to verify.
+            </p>
+
+        </section>
+
+        <!-- SECTION 08 -->
+
+        <section class="panel">
+
+            <h2>08. Challenges and solutions</h2>
+
+            <h3>Problem 01: Profile picture cropping</h3>
+
+            <p>
+                During the development of my homepage,
+                I noticed that part of my profile picture
+                was being cropped.
+            </p>
+
+            <p>
+                The original CSS restricted the image
+                height and used object-fit: cover.
+            </p>
+
+            <p>
+                I corrected the image styling using
+                the following CSS properties:
+            </p>
+
+            <pre><code>.portrait {
+    height: auto;
+    max-height: none;
+    aspect-ratio: auto;
+}
+
+.portrait img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+}</code></pre>
+
+            <p>
+                This allowed the full photograph
+                to appear without unwanted cropping.
+            </p>
+
+            <h3>Problem 02: Inconsistent page design</h3>
+
+            <p>
+                I wanted all my portfolio pages to
+                share the same artistic appearance.
+            </p>
+
+            <p>
+                I updated the shared style.css file
+                to apply consistent colors, typography,
+                shadows and animated backgrounds.
+            </p>
+
+            <h3>Problem 03: Page transitions</h3>
+
+            <p>
+                I experimented with smooth page
+                transitions but noticed inconsistent
+                animations and slower navigation.
+            </p>
+
+            <p>
+                I simplified the animation by reducing
+                its duration and removing blur effects.
+                However, the transitions still require
+                further improvement.
+            </p>
+
+        </section>
+
+        <!-- SECTION 09 -->
+
+        <section class="panel">
+
+            <h2>09. Keyboard shortcuts</h2>
+
+            <p>
+                Useful keyboard shortcuts for improving
+                my development workflow include:
+            </p>
+
+            <dl>
+
+                <dt>Ctrl + S</dt>
+                <dd>Save the current file.</dd>
+
+                <dt>Ctrl + A</dt>
+                <dd>Select all content.</dd>
+
+                <dt>Ctrl + C</dt>
+                <dd>Copy selected content.</dd>
+
+                <dt>Ctrl + V</dt>
+                <dd>Paste copied content.</dd>
+
+                <dt>Ctrl + Z</dt>
+                <dd>Undo the previous action.</dd>
+
+                <dt>Ctrl + `</dt>
+                <dd>Open or close the terminal.</dd>
+
+                <dt>Shift + Alt + F</dt>
+                <dd>Format the current document.</dd>
+
+                <dt>Ctrl + Shift + G</dt>
+                <dd>Open Source Control.</dd>
+
+            </dl>
+
+        </section>
+
+        <!-- SECTION 10 -->
+
+        <section class="panel">
+
+            <h2>10. Personal reflection</h2>
+
+            <p>
+                Learning Visual Studio Code helped me
+                understand that website development
+                involves both creativity and technical
+                problem-solving.
+            </p>
+
+            <p>
+                As an artist, I found similarities
+                between designing a painting and
+                designing a website. Both require
+                composition, balance, color harmony
+                and attention to detail.
+            </p>
+
+            <p>
+                This experience has encouraged me
+                to continue exploring digital design
+                and creative technology.
+            </p>
+
+        </section>
+
+        <!-- SECTION 11 -->
+
+        <section class="panel">
+
+            <h2>11. Resources and references</h2>
+
+            <ul>
+
+                <li>
+                    <a href="https://code.visualstudio.com/docs" target="_blank" rel="noopener noreferrer">
+
+                        Visual Studio Code documentation
+
+                    </a>
+                </li>
+
+                <li>
+                    <a href="https://marketplace.visualstudio.com/items?itemName=ritwickdey.LiveServer" target="_blank"
+                        rel="noopener noreferrer">
+
+                        Live Server extension
+
+                    </a>
+                </li>
+
+                <li>
+                    <a href="https://developer.mozilla.org/" target="_blank" rel="noopener noreferrer">
+
+                        MDN Web Docs
+
+                    </a>
+                </li>
+
+            </ul>
+
+        </section>
+
+        <!-- NEXT ASSIGNMENT -->
+
+        <section style="text-align: center; margin-top: 65px;">
+
+            <p class="handwritten">
+                Every line of code is an opportunity to create.
+            </p>
+
+            <h2>From code to creativity.</h2>
+
+            <a class="button" href="week02-website.html">
+
+                Next: Website Development
+
+            </a>
+
+        </section>
+
+    </main>
+
+    <footer>
+        Fiacre · Learning portfolio · Assignment 01
+    </footer>
+
+</body>
+
+</html>
