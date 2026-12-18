@@ -4,49 +4,502 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+
     <title>Home | Fiacre</title>
+
     <link rel="stylesheet" href="style.css">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Caveat:wght@600;700&family=Cormorant+Garamond:ital,wght@1,600&family=Montserrat:wght@400;600&display=swap"
+        rel="stylesheet">
+
+    <style>
+        /* GENERAL WEBSITE DESIGN */
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #F2DFD1;
+            color: #432C42;
+            font-family: 'Montserrat', sans-serif;
+            isolation: isolate;
+        }
+
+        /* ANIMATED BACKGROUND */
+
+        .animated-background {
+            position: fixed;
+            inset: 0;
+            overflow: hidden;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .blob {
+            position: absolute;
+            border-radius: 45% 55% 65% 35%;
+            animation: floating 12s ease-in-out infinite alternate;
+        }
+
+        .blob1 {
+            width: 55vw;
+            height: 55vh;
+            background: #C5B0D8;
+            top: -15%;
+            right: -15%;
+            opacity: 0.8;
+        }
+
+        .blob2 {
+            width: 45vw;
+            height: 60vh;
+            background: #DB7549;
+            top: 30%;
+            left: -20%;
+            opacity: 0.4;
+            animation-duration: 15s;
+            animation-delay: -5s;
+        }
+
+        .blob3 {
+            width: 60vw;
+            height: 50vh;
+            background: #A72D4B;
+            bottom: -15%;
+            right: -20%;
+            opacity: 0.22;
+            animation-duration: 18s;
+            animation-delay: -8s;
+        }
+
+        @keyframes floating {
+            0% {
+                transform: translate(-8%, 0) rotate(-15deg) scale(1);
+
+                border-radius: 45% 55% 65% 35%;
+            }
+
+            100% {
+                transform: translate(12%, 18%) rotate(25deg) scale(1.2);
+
+                border-radius: 65% 35% 35% 65%;
+            }
+        }
+
+        /* ALLOW BACKGROUND TO SHOW THROUGH */
+
+        main,
+        .hero,
+        #work,
+        .grid {
+            background: transparent;
+        }
+
+        /* NAVIGATION */
+
+        header {
+            background: rgba(242, 223, 209, 0.75);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid #432C4233;
+        }
+
+        .brand {
+            font-family: 'Caveat', cursive;
+            font-size: 32px;
+            color: #432C42;
+        }
+
+        nav a {
+            color: #432C42;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        nav a:hover {
+            color: #A72D4B;
+        }
+
+        /* MAIN HEADINGS */
+
+        h1,
+        h2,
+        h3 {
+            font-family: 'Instrument Serif', serif;
+            font-weight: 400;
+            color: #432C42;
+        }
+
+        h1 {
+            font-size: clamp(48px, 7vw, 90px);
+            line-height: 1;
+        }
+
+        /* HANDWRITTEN PURPOSE */
+
+        h1 em {
+            font-family: 'Caveat', cursive;
+            font-size: 1.3em;
+            font-weight: 700;
+            font-style: normal;
+            color: #A72D4B;
+            display: inline-block;
+            transform: rotate(-3deg);
+        }
+
+        .eyebrow {
+            color: #A72D4B;
+            letter-spacing: 2px;
+            font-size: 11px;
+        }
+
+        .lead {
+            color: #432C42;
+            line-height: 1.8;
+        }
+
+        /* MAIN BUTTON */
+
+        .button {
+            background: #432C42;
+            color: #FFFFFF;
+            border-radius: 10px;
+            padding: 14px 22px;
+            display: inline-block;
+            text-decoration: none;
+            transition: 0.3s ease;
+            box-shadow: 0 5px 0 #281927;
+        }
+
+        .button:hover {
+            background: #A72D4B;
+            color: #FFFFFF;
+            transform: translateY(-3px);
+        }
+
+        /* PROFILE PICTURE */
+
+        .portrait {
+            border-radius: 20px;
+            height: auto;
+            aspect-ratio: auto;
+            overflow: hidden;
+            box-shadow: 0 15px 35px #432C4233;
+        }
+
+        .portrait img {
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+            display: block;
+        }
+
+        /* ASSIGNMENT GRID */
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 28px;
+            padding-bottom: 30px;
+        }
+
+        /* SOFT 3D ASSIGNMENT BOXES */
+
+        .grid .card {
+            position: relative;
+            display: block;
+            border-radius: 20px;
+            padding: 25px;
+            min-height: 180px;
+            text-decoration: none;
+
+            background: var(--surface);
+
+            border: 1px solid rgba(255, 255, 255, 0.3);
+
+            box-shadow:
+                0 7px 0 var(--edge),
+                0 14px 20px rgba(67, 44, 66, 0.18),
+                inset 0 1px 2px rgba(255, 255, 255, 0.3);
+
+            transition: all 0.25s ease;
+        }
+
+        /* BOX 01 - PLUM */
+
+        .grid .card:nth-child(1) {
+            --surface: #60425D;
+            --edge: #382236;
+            color: #FFF5ED;
+        }
+
+        /* BOX 02 - LAVENDER */
+
+        .grid .card:nth-child(2) {
+            --surface: #C5B0D8;
+            --edge: #9B82B3;
+            color: #432C42;
+        }
+
+        /* BOX 03 - TERRACOTTA */
+
+        .grid .card:nth-child(3) {
+            --surface: #E89A76;
+            --edge: #B76543;
+            color: #432C42;
+        }
+
+        /* BOX 04 - CRIMSON */
+
+        .grid .card:nth-child(4) {
+            --surface: #A72D4B;
+            --edge: #752039;
+            color: #FFF5ED;
+        }
+
+        /* FLOATING HOVER EFFECT */
+
+        .grid .card:hover {
+            transform: translateY(-5px);
+
+            box-shadow:
+                0 12px 0 var(--edge),
+                0 20px 24px rgba(67, 44, 66, 0.25);
+        }
+
+        /* PRESSING ANIMATION */
+
+        .grid .card:active {
+            transform: translateY(6px);
+
+            box-shadow:
+                0 1px 0 var(--edge),
+                0 4px 8px rgba(67, 44, 66, 0.2);
+        }
+
+        /* ARTISTIC BOX TITLES */
+
+        .grid .card h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-weight: 600;
+            font-size: 36px;
+            line-height: 1.1;
+            color: inherit;
+            margin: 20px 0;
+            letter-spacing: 0;
+            text-transform: none;
+        }
+
+        /* HANDWRITTEN NUMBERS */
+
+        .grid .card span {
+            font-family: 'Caveat', cursive;
+            font-size: 30px;
+            font-weight: 600;
+            color: inherit;
+        }
+
+        .grid .card p {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 12px;
+            color: inherit;
+        }
+
+        /* HANDWRITTEN ARTISTIC NOTES */
+
+        .handwritten {
+            font-family: 'Caveat', cursive;
+            font-size: 32px;
+            font-weight: 600;
+            color: #A72D4B;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: transparent;
+            color: #432C42;
+            border-top: 1px solid #432C4233;
+            padding: 25px;
+            text-align: center;
+        }
+
+        /* MOBILE RESPONSIVENESS */
+
+        @media (max-width: 600px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .grid .card h2 {
+                font-size: 32px;
+            }
+        }
+
+        /* ACCESSIBILITY */
+
+        @media (prefers-reduced-motion: reduce) {
+            .blob {
+                animation: none;
+            }
+
+            .grid .card,
+            .button {
+                transition: none;
+            }
+        }
+
+        /* FIX PROFILE PICTURE CROPPING */
+
+        .hero .portrait {
+            height: auto !important;
+            min-height: 0 !important;
+            max-height: none !important;
+            aspect-ratio: auto !important;
+            align-self: center;
+            overflow: hidden;
+        }
+
+        .hero .portrait img {
+            position: static !important;
+            width: 100% !important;
+            height: auto !important;
+            max-height: none !important;
+            object-fit: contain !important;
+            transform: none !important;
+            display: block !important;
+        }
+    </style>
 </head>
 
 <body>
-    <header><a class="brand" href="index.html"><b>F</b> Fiacre</a>
-        <nav><a href="index.html" aria-current="page">Home</a><a href="about.html">About</a><a
-                href="assignments/week01-git.html">Git & GitHub</a><a href="assignments/week01-editor.html">Code
-                Editor</a><a href="assignments/week02-website.html">Website</a><a href="public-speaking.html">Public
-                Speaking</a></nav>
+
+    <!-- MOVING BACKGROUND -->
+
+    <div class="animated-background" aria-hidden="true">
+        <div class="blob blob1"></div>
+        <div class="blob blob2"></div>
+        <div class="blob blob3"></div>
+    </div>
+
+    <!-- NAVIGATION -->
+
+    <header>
+
+        <a class="brand" href="index.html">
+            <b>F</b>Fiacre
+        </a>
+
+        <nav>
+            <a href="index.html" aria-current="page">Home</a>
+            <a href="about.html">About</a>
+            <a href="assignments/week01-git.html">Git &amp; GitHub</a>
+            <a href="assignments/week01-editor.html">Code Editor</a>
+            <a href="assignments/week02-website.html">Website</a>
+            <a href="public-speaking.html">Public Speaking</a>
+        </nav>
+
     </header>
+
     <main>
+
+        <!-- HERO SECTION -->
+
         <div class="hero">
+
             <div>
-                <p class="eyebrow">WEEK 01 / LEARNING PORTFOLIO</p>
-                <h1>Creating with <em>purpose.</em></h1>
-                <p class="lead">I am Fiacre, an artist and learner exploring how technology, design and communication
-                    can bring ideas to life.</p><a class="button" href="#work">Explore my assignments ↘</a>
+
+                <p class="eyebrow">
+                    WEEK 01 / LEARNING PORTFOLIO
+                </p>
+
+                <h1>
+                    Creating with <em>purpose.</em>
+                </h1>
+
+                <p class="lead">
+                    I am Fiacre, an artist and learner
+                    exploring how technology, design
+                    and communication can bring ideas
+                    to life.
+                </p>
+
+                <a class="button" href="#work">
+                    Explore my assignments ↘
+                </a>
+
             </div>
+
             <div class="portrait">
-                <img src="images/profile.jpeg" alt="Portrait of Fiacre"
-                    style="width: 100%; height: auto; object-fit: contain; display: block;">
+                <img src="images/profile.jpeg" alt="Portrait of Fiacre">
             </div>
+
         </div>
+
+        <!-- ASSIGNMENTS -->
+
         <div id="work">
-            <p class="eyebrow">PROJECT MANAGEMENT · DOCUMENTATION · PUBLIC SPEAKING</p>
-            <h2>My learning journey</h2>
-            <div class="grid"><a class="card" href="assignments/week01-git.html"><span>01</span>
-                    <h2>Git & GitHub</h2>
+
+            <p class="eyebrow">
+                PROJECT MANAGEMENT · DOCUMENTATION · PUBLIC SPEAKING
+            </p>
+
+            <p class="handwritten">
+                Learning through creating
+            </p>
+
+            <h2>My learning journey.</h2>
+
+            <div class="grid">
+
+                <a class="card" href="assignments/week01-git.html">
+
+                    <span>01.</span>
+                    <h2>Git &amp; GitHub</h2>
                     <p>Explore documentation ↗</p>
-                </a><a class="card" href="assignments/week01-editor.html"><span>02</span>
+
+                </a>
+
+                <a class="card" href="assignments/week01-editor.html">
+
+                    <span>02.</span>
                     <h2>Code Editor</h2>
                     <p>Explore documentation ↗</p>
-                </a><a class="card" href="assignments/week02-website.html"><span>03</span>
+
+                </a>
+
+                <a class="card" href="assignments/week02-website.html">
+
+                    <span>03.</span>
                     <h2>Website</h2>
                     <p>Explore documentation ↗</p>
-                </a><a class="card" href="public-speaking.html"><span>04</span>
+
+                </a>
+
+                <a class="card" href="public-speaking.html">
+
+                    <span>04.</span>
                     <h2>Public Speaking</h2>
                     <p>Explore documentation ↗</p>
-                </a></div>
+
+                </a>
+
+            </div>
+
         </div>
+
     </main>
-    <footer>Fiacre · Learning portfolio · Assignment 01</footer>
+
+    <p class="handwritten" style="text-align: center;">
+        Art is a way of seeing.
+    </p>
+
+    <footer>
+        Fiacre · Learning portfolio · Assignment 01
+    </footer>
+
 </body>
 
 </html>
